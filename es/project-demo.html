@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivienda Portocolom — Gerardo Construcciones</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .project-summary-bar { background: var(--color-charcoal-2); border-bottom: 1px solid var(--color-charcoal-3); padding: 28px 0; }
+    .timeline-section { background: var(--color-cream); padding: 48px 0 36px; border-bottom: 3px solid var(--color-stone-light); }
+    .timeline-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 12px; }
+    .timeline-heading h3 { font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-gray-mid); }
+    .timeline-status-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,75,24,0.12); border: 1px solid rgba(200,75,24,0.3); padding: 6px 14px; font-family: var(--font-heading); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+    .timeline-status-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .overall-progress { margin-top: 32px; padding: 20px 24px; background: var(--color-white); border: 1px solid var(--color-stone-light); }
+    .overall-progress__header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .overall-progress__label { font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gray-dark); }
+    .overall-progress__pct { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--color-accent); }
+    .overall-progress__track { height: 10px; background: var(--color-stone-light); overflow: hidden; }
+    .overall-progress__fill { height: 100%; background: linear-gradient(90deg, var(--color-accent-dark), var(--color-accent)); width: 65%; position: relative; }
+    .overall-progress__fill::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,0.6); }
+    .info-banner { padding: 14px 20px; background: rgba(200,75,24,0.07); border-left: 4px solid var(--color-accent); margin-bottom: 40px; font-size: 0.88rem; color: var(--color-gray-dark); }
+    .info-banner strong { color: var(--color-charcoal); }
+    .phase-checklist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 48px; }
+    .phase-check-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border: 1px solid var(--color-stone-light); background: var(--color-white); }
+    .phase-check-item--done { border-left: 4px solid var(--color-success); }
+    .phase-check-item--current { border-left: 4px solid var(--color-accent); background: rgba(200,75,24,0.04); }
+    .phase-check-item--upcoming { border-left: 4px solid var(--color-stone-light); opacity: 0.7; }
+    .phase-check-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+    .phase-check-item--done .phase-check-icon { background: var(--color-success); color: var(--color-white); }
+    .phase-check-item--current .phase-check-icon { background: var(--color-accent); color: var(--color-white); }
+    .phase-check-item--upcoming .phase-check-icon { background: var(--color-stone-light); color: var(--color-gray-mid); }
+    .phase-check-name { font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-charcoal); margin-bottom: 3px; }
+    .phase-check-item--upcoming .phase-check-name { color: var(--color-gray-mid); }
+    .phase-check-dates { font-size: 0.78rem; color: var(--color-gray-mid); }
+    .phase-check-tag { display: inline-block; font-family: var(--font-heading); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; margin-top: 5px; }
+    .phase-check-item--done .phase-check-tag { background: rgba(74,124,89,0.12); color: var(--color-success); }
+    .phase-check-item--current .phase-check-tag { background: rgba(200,75,24,0.12); color: var(--color-accent); }
+    .phase-check-item--upcoming .phase-check-tag { background: var(--color-stone-light); color: var(--color-gray-mid); }
+    .gallery-grid__caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 20px 10px 8px; font-size: 0.72rem; color: rgba(255,255,255,0.9); opacity: 0; transition: opacity var(--transition); }
+    .gallery-grid__item:hover .gallery-grid__caption { opacity: 1; }
+    .update-log { border: 1px solid var(--color-stone-light); overflow: hidden; }
+    .update-log__header { background: var(--color-charcoal); color: var(--color-white); padding: 14px 20px; font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    .update-item { display: flex; gap: 18px; padding: 16px 20px; border-bottom: 1px solid var(--color-stone-light); font-size: 0.88rem; color: var(--color-gray-dark); }
+    .update-item:last-child { border-bottom: none; }
+    .update-item__date { font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--color-accent); flex-shrink: 0; padding-top: 2px; min-width: 72px; }
+  </style>
+</head>
+<body class="page-body">
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Desde 1998 · Felanitx, Mallorca</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="projects.html" class="active">Proyectos</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta">Contacto</a></li>
+      </ul>
+      <div class="nav__lang">
+        <span class="lang-btn active">ES</span>
+        <a href="../en/project-demo.html" class="lang-btn">EN</a>
+        <a href="../de/project-demo.html" class="lang-btn">DE</a>
+      </div>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Inicio</a>
+    <a href="about.html">Nosotros</a>
+    <a href="services.html">Servicios</a>
+    <a href="projects.html" class="active">Proyectos</a>
+    <a href="contact.html">Contacto</a>
+    <div class="nav__drawer-lang">
+      <span class="lang-btn active">🇪🇸 ES</span>
+      <a href="../en/project-demo.html" class="lang-btn">🇬🇧 EN</a>
+      <a href="../de/project-demo.html" class="lang-btn">🇩🇪 DE</a>
+    </div>
+  </div>
+
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-p1-hero/1600/700');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumb__sep">/</span>
+          <a href="projects.html">Proyectos</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Vivienda Portocolom</span>
+        </div>
+        <h1 class="hero__title">Vivienda Unifamiliar <em>Portocolom</em></h1>
+        <div class="project-meta">
+          <div class="project-meta__item">
+            <span class="project-meta__label">Ubicación</span>
+            <span class="project-meta__value">Portocolom, Felanitx</span>
+          </div>
+          <div class="project-meta__item">
+            <span class="project-meta__label">Tipo</span>
+            <span class="project-meta__value">Obra Nueva</span>
+          </div>
+          <div class="project-meta__item">
+            <span class="project-meta__label">Superficie</span>
+            <span class="project-meta__value">180 m²</span>
+          </div>
+          <div class="project-meta__item">
+            <span class="project-meta__label">Inicio</span>
+            <span class="project-meta__value">Marzo 2025</span>
+          </div>
+          <div class="project-meta__item">
+            <span class="project-meta__label">Entrega estimada</span>
+            <span class="project-meta__value">Junio 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="timeline-section">
+    <div class="container">
+      <div class="timeline-heading">
+        <h3>Estado de Fases del Proyecto</h3>
+        <span class="timeline-status-pill">En ejecución — Fase 4: Carpintería</span>
+      </div>
+      <div class="phase-timeline">
+        <div class="phase-step phase-step--done">
+          <div class="phase-step__dot">✓</div>
+          <div class="phase-step__label">Cimentación</div>
+          <div class="phase-step__status">Completada</div>
+        </div>
+        <div class="phase-step phase-step--done">
+          <div class="phase-step__dot">✓</div>
+          <div class="phase-step__label">Estructura</div>
+          <div class="phase-step__status">Completada</div>
+        </div>
+        <div class="phase-step phase-step--done">
+          <div class="phase-step__dot">✓</div>
+          <div class="phase-step__label">Cubierta</div>
+          <div class="phase-step__status">Completada</div>
+        </div>
+        <div class="phase-step phase-step--current">
+          <div class="phase-step__dot">▶</div>
+          <div class="phase-step__label">Carpintería</div>
+          <div class="phase-step__status">En curso</div>
+        </div>
+        <div class="phase-step phase-step--upcoming">
+          <div class="phase-step__dot">5</div>
+          <div class="phase-step__label">Instalaciones</div>
+          <div class="phase-step__status">Pendiente</div>
+        </div>
+        <div class="phase-step phase-step--upcoming">
+          <div class="phase-step__dot">6</div>
+          <div class="phase-step__label">Acabados</div>
+          <div class="phase-step__status">Pendiente</div>
+        </div>
+        <div class="phase-step phase-step--upcoming">
+          <div class="phase-step__dot">7</div>
+          <div class="phase-step__label">Entrega</div>
+          <div class="phase-step__status">Pendiente</div>
+        </div>
+      </div>
+      <div class="overall-progress">
+        <div class="overall-progress__header">
+          <span class="overall-progress__label">Avance general de la obra</span>
+          <span class="overall-progress__pct">65%</span>
+        </div>
+        <div class="overall-progress__track">
+          <div class="overall-progress__fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="info-banner">
+        <strong>Nota para el cliente:</strong> Las fotos se actualizan semanalmente. Última actualización: 28 de febrero de 2026. Para consultas sobre el avance, contactad con Nicolás al +34 971 58 10 23 o por WhatsApp.
+      </div>
+
+      <div class="section-header">
+        <span class="section-header__eyebrow">Desglose de Fases</span>
+        <h2 class="section-header__title">Cronograma por Etapa</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="phase-checklist">
+        <div class="phase-check-item phase-check-item--done">
+          <div class="phase-check-icon">✓</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 1 — Cimentación</div>
+            <div class="phase-check-dates">Mar 2025 — May 2025</div>
+            <span class="phase-check-tag">Completada</span>
+          </div>
+        </div>
+        <div class="phase-check-item phase-check-item--done">
+          <div class="phase-check-icon">✓</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 2 — Estructura</div>
+            <div class="phase-check-dates">Jun 2025 — Sep 2025</div>
+            <span class="phase-check-tag">Completada</span>
+          </div>
+        </div>
+        <div class="phase-check-item phase-check-item--done">
+          <div class="phase-check-icon">✓</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 3 — Cubierta</div>
+            <div class="phase-check-dates">Oct 2025 — Dic 2025</div>
+            <span class="phase-check-tag">Completada</span>
+          </div>
+        </div>
+        <div class="phase-check-item phase-check-item--current">
+          <div class="phase-check-icon">▶</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 4 — Carpintería</div>
+            <div class="phase-check-dates">Ene 2026 — Mar 2026</div>
+            <span class="phase-check-tag">En ejecución</span>
+          </div>
+        </div>
+        <div class="phase-check-item phase-check-item--upcoming">
+          <div class="phase-check-icon">5</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 5 — Instalaciones</div>
+            <div class="phase-check-dates">Abr 2026 — May 2026</div>
+            <span class="phase-check-tag">Pendiente</span>
+          </div>
+        </div>
+        <div class="phase-check-item phase-check-item--upcoming">
+          <div class="phase-check-icon">6</div>
+          <div class="phase-check-body">
+            <div class="phase-check-name">Fase 6 — Acabados Interiores</div>
+            <div class="phase-check-dates">Jun 2026 — Jul 2026</div>
+            <span class="phase-check-tag">Pendiente</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Phase 1 -->
+      <div class="gallery-phase">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num gallery-phase__num--done">1</div>
+          <span class="gallery-phase__title">Cimentación</span>
+          <span class="gallery-phase__note" style="color: var(--color-success);">✓ Completada — May 2025</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f1a/500/380" alt="Excavación Portocolom" loading="lazy" /><div class="gallery-grid__caption">Excavación y nivelación del solar</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f1b/500/380" alt="Encofrado cimentación" loading="lazy" /><div class="gallery-grid__caption">Encofrado y armado de la zapata corrida</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f1c/500/380" alt="Hormigonado" loading="lazy" /><div class="gallery-grid__caption">Hormigonado de la solera</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f1d/500/380" alt="Replanteo estructura" loading="lazy" /><div class="gallery-grid__caption">Replanteo y arranque de muros</div></div>
+        </div>
+      </div>
+
+      <!-- Gallery Phase 2 -->
+      <div class="gallery-phase">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num gallery-phase__num--done">2</div>
+          <span class="gallery-phase__title">Estructura</span>
+          <span class="gallery-phase__note" style="color: var(--color-success);">✓ Completada — Sep 2025</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f2a/500/380" alt="Muros mampostería" loading="lazy" /><div class="gallery-grid__caption">Muros de mampostería y bloque</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f2b/500/380" alt="Pilares hormigón" loading="lazy" /><div class="gallery-grid__caption">Pilares y jácenas de hormigón armado</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f2c/500/380" alt="Forjado primer nivel" loading="lazy" /><div class="gallery-grid__caption">Forjado de primera planta</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f2d/500/380" alt="Planta alta" loading="lazy" /><div class="gallery-grid__caption">Muros planta alta finalizados</div></div>
+        </div>
+      </div>
+
+      <!-- Gallery Phase 3 -->
+      <div class="gallery-phase">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num gallery-phase__num--done">3</div>
+          <span class="gallery-phase__title">Cubierta</span>
+          <span class="gallery-phase__note" style="color: var(--color-success);">✓ Completada — Dic 2025</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f3a/500/380" alt="Estructura cubierta" loading="lazy" /><div class="gallery-grid__caption">Estructura de madera para cubierta a dos aguas</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f3b/500/380" alt="Teja árabe" loading="lazy" /><div class="gallery-grid__caption">Colocación de teja árabe tradicional</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f3c/500/380" alt="Canalones" loading="lazy" /><div class="gallery-grid__caption">Canalones y bajantes pluviales</div></div>
+        </div>
+      </div>
+
+      <!-- Gallery Phase 4 (current) -->
+      <div class="gallery-phase">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num">4</div>
+          <span class="gallery-phase__title">Carpintería y Aberturas</span>
+          <span class="gallery-phase__note" style="color: var(--color-accent);">En ejecución — Ene/Mar 2026</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f4a/500/380" alt="Marco puerta entrada" loading="lazy" /><div class="gallery-grid__caption">Marco y contramarco puerta principal</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f4b/500/380" alt="Ventanas PVC" loading="lazy" /><div class="gallery-grid__caption">Ventanas de PVC con rotura de puente térmico</div></div>
+          <div class="gallery-grid__item"><img src="https://picsum.photos/seed/gc-f4c/500/380" alt="Puerta acceso" loading="lazy" /><div class="gallery-grid__caption">Puerta de acceso en madera maciza</div></div>
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Próximas fotos</span><span>En proceso</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 5 upcoming -->
+      <div class="gallery-phase" style="opacity: 0.5;">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num" style="background: var(--color-stone); color: var(--color-gray-dark);">5</div>
+          <span class="gallery-phase__title" style="color: var(--color-gray-mid);">Instalaciones</span>
+          <span class="gallery-phase__note">Pendiente — Abr 2026</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span><span>Esta fase no ha iniciado</span></div>
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span></div>
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span></div>
+        </div>
+      </div>
+
+      <!-- Phase 6 upcoming -->
+      <div class="gallery-phase" style="opacity: 0.5;">
+        <div class="gallery-phase__header">
+          <div class="gallery-phase__num" style="background: var(--color-stone); color: var(--color-gray-dark);">6</div>
+          <span class="gallery-phase__title" style="color: var(--color-gray-mid);">Acabados Interiores</span>
+          <span class="gallery-phase__note">Pendiente — Jun 2026</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span><span>Esta fase no ha iniciado</span></div>
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span></div>
+          <div class="gallery-grid__item gallery-grid__item--placeholder"><span>📷 Sin fotos aún</span></div>
+        </div>
+      </div>
+
+      <!-- Update log -->
+      <div style="margin-top: 20px;">
+        <div class="section-header">
+          <span class="section-header__eyebrow">Registro de Avance</span>
+          <h2 class="section-header__title">Últimas Actualizaciones</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="update-log">
+          <div class="update-log__header">Historial de novedades de obra — Portocolom</div>
+          <div class="update-item"><span class="update-item__date">28 Feb 2026</span><span>Colocadas 6 ventanas de PVC en planta baja. Quedan pendientes 4 ventanas de planta alta y la puerta de servicio. Avance de carpintería al 60%.</span></div>
+          <div class="update-item"><span class="update-item__date">14 Feb 2026</span><span>Instalación de marcos y contramarcos en dormitorios 1 y 2. Materiales recibidos del proveedor de Felanitx. Sin desviación de cronograma.</span></div>
+          <div class="update-item"><span class="update-item__date">03 Ene 2026</span><span>Inicio de la fase 4 — Carpintería. Medición de todos los vanos y confirmación del pedido de carpinterías al proveedor local.</span></div>
+          <div class="update-item"><span class="update-item__date">18 Dic 2025</span><span>Finalización fase 3 — Cubierta. Teja árabe colocada, impermeabilización de azotea terminada. Certificado de avance entregado al cliente.</span></div>
+          <div class="update-item"><span class="update-item__date">05 Sep 2025</span><span>Cierre de la fase 2 — Estructura. Muros de planta alta y forjado de cubierta finalizados. Inspección técnica aprobada.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background: var(--color-cream); padding: 40px 0; border-top: 1px solid var(--color-stone-light);">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+      <a href="projects.html" class="btn btn--outline-dark">← Volver a Proyectos</a>
+      <a href="contact.html" class="btn btn--primary">Consultar sobre este Proyecto</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Constructores de Confianza</span>
+          <p class="footer__tagline">Empresa familiar mallorquina comprometida con la calidad, los plazos y la satisfacción de cada cliente.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="services.html">Servicios</a></li>
+            <li><a href="projects.html">Proyectos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Servicios</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Obra Nueva</a></li>
+            <li><a href="services.html">Reformas</a></li>
+            <li><a href="services.html">Fincas Mallorquinas</a></li>
+            <li><a href="services.html">Piscinas</a></li>
+            <li><a href="services.html">Propietarios Internacionales</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contacto</div>
+          <div class="footer__contact-item"><span>📍</span><span>Carrer Major 12, Felanitx, Mallorca</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>+34 971 58 10 23</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.es</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Lunes a Viernes, 8 a 18 h</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Todos los derechos reservados.</span>
+        <span class="footer__badge">Prototipo Demo — Contenido Ilustrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn.addEventListener('click', () => drawer.classList.toggle('open'));
+  </script>
+</body>
+</html>

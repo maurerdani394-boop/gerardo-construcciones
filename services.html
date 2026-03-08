@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios — Gerardo Construcciones</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Desde 1998 · Tucumán, Argentina</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="services.html" class="active">Servicios</a></li>
+        <li><a href="projects.html">Proyectos</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta">Contacto</a></li>
+      </ul>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Inicio</a>
+    <a href="about.html">Nosotros</a>
+    <a href="services.html" class="active">Servicios</a>
+    <a href="projects.html">Proyectos</a>
+    <a href="contact.html">Contacto</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-svc-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Servicios</span>
+        </div>
+        <h1 class="hero__title">Nuestros <em>Servicios</em></h1>
+        <p class="hero__desc">Soluciones constructivas integrales para viviendas, locales y espacios de trabajo en todo el Gran Tucumán.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Intro strip ── -->
+  <div style="background: var(--color-accent); padding: 24px 0;">
+    <div class="container">
+      <p style="font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.06em; color: var(--color-white); text-transform: uppercase; text-align: center; max-width: 100%;">
+        Dirección técnica · Planos y Legalizaciones · Materiales de Primera · Garantía de Obra
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Services Detail ── -->
+  <section class="section">
+    <div class="container">
+
+      <!-- 1. Obra Nueva -->
+      <div class="service-detail">
+        <div class="service-detail__img-wrap">
+          <img class="service-detail__img" src="https://picsum.photos/seed/gc-svc-d1/700/420" alt="Construcción de obra nueva" loading="lazy" />
+          <div class="service-detail__tag">Servicio Principal</div>
+        </div>
+        <div class="service-detail__content">
+          <span class="section-header__eyebrow">01 — Obra Nueva</span>
+          <h2>Construcción de Viviendas y Locales desde Cero</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark);">
+            Llevamos adelante la construcción completa de tu proyecto: desde el movimiento de suelo y fundaciones hasta la última pintura y la entrega de llaves. Trabajamos con planos aprobados, materiales certificados y un cronograma de obra detallado que revisamos con vos semana a semana.
+          </p>
+          <ul class="service-detail__list">
+            <li>Casas unifamiliares y dúplex en terrenos propios</li>
+            <li>Locales comerciales, depósitos y galpones</li>
+            <li>Dirección de obra y representación técnica ante el municipio</li>
+            <li>Gestión de planos, visados y final de obra</li>
+            <li>Obra en negro o con crédito hipotecario</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Reformas -->
+      <div class="service-detail service-detail--reverse">
+        <div class="service-detail__img-wrap">
+          <img class="service-detail__img" src="https://picsum.photos/seed/gc-svc-d2/700/420" alt="Reformas y refacción de interiores" loading="lazy" />
+          <div class="service-detail__tag">Alta Demanda</div>
+        </div>
+        <div class="service-detail__content">
+          <span class="section-header__eyebrow">02 — Reformas y Refacción</span>
+          <h2>Renovamos tu Espacio sin Perder lo que ya Querés</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark);">
+            Actualizamos cocinas, baños, pisos, cielorrasos y fachadas con mínima interrupción en tu vida cotidiana. Evaluamos la estructura existente para garantizar que cada reforma sea segura y duradera, sin sorpresas en el proceso.
+          </p>
+          <ul class="service-detail__list">
+            <li>Refacción integral o por sectores</li>
+            <li>Actualización de baños y cocinas</li>
+            <li>Cambio de pisos: porcellanato, madera, microcemento</li>
+            <li>Pintura interior y exterior, revoques y terminaciones</li>
+            <li>Impermeabilización de terrazas y losas</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Ampliaciones -->
+      <div class="service-detail">
+        <div class="service-detail__img-wrap">
+          <img class="service-detail__img" src="https://picsum.photos/seed/gc-svc-d3/700/420" alt="Ampliación de vivienda" loading="lazy" />
+          <div class="service-detail__tag">Muy Solicitado</div>
+        </div>
+        <div class="service-detail__content">
+          <span class="section-header__eyebrow">03 — Ampliaciones</span>
+          <h2>Más Espacio para tu Familia, Bien Hecho</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark);">
+            Sumamos ambientes adicionales a tu propiedad respetando la estructura existente y logrando una integración estética coherente con el resto de la vivienda. Ideal para cuando la familia crece o necesitás un home office, un garaje o un quincho.
+          </p>
+          <ul class="service-detail__list">
+            <li>Ampliación horizontal: nuevas habitaciones, cocheras, quinchos</li>
+            <li>Ampliación vertical: planta alta sobre estructura existente</li>
+            <li>Adaptación de garajes a espacios habitables</li>
+            <li>Integración visual y técnica con la construcción original</li>
+            <li>Cálculo estructural incluido en todos los proyectos</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Techos -->
+      <div class="service-detail service-detail--reverse">
+        <div class="service-detail__img-wrap">
+          <img class="service-detail__img" src="https://picsum.photos/seed/gc-svc-d4/700/420" alt="Techos y cubiertas" loading="lazy" />
+        </div>
+        <div class="service-detail__content">
+          <span class="section-header__eyebrow">04 — Techos y Cubiertas</span>
+          <h2>Protección y Estética desde Arriba</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark);">
+            Construcción y reparación de techos a dos aguas, terrazas, aleros y cubiertas metálicas. Impermeabilizamos losas, resolvemos filtraciones crónicas y renovamos el aspecto exterior de tu propiedad con soluciones que duran décadas.
+          </p>
+          <ul class="service-detail__list">
+            <li>Techos de tejas cerámicas y coloniales</li>
+            <li>Cubiertas metálicas y de chapa trapezoidal</li>
+            <li>Terrazas accesibles e inaccesibles impermeabilizadas</li>
+            <li>Canaletas, bajadas pluviales y resolución de filtraciones</li>
+            <li>Aleros y pérgolas de madera y hormigón</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Instalaciones -->
+      <div class="service-detail">
+        <div class="service-detail__img-wrap">
+          <img class="service-detail__img" src="https://picsum.photos/seed/gc-svc-d5/700/420" alt="Instalaciones eléctricas y sanitarias" loading="lazy" />
+        </div>
+        <div class="service-detail__content">
+          <span class="section-header__eyebrow">05 — Instalaciones</span>
+          <h2>Todo lo que va Adentro de las Paredes</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark);">
+            Electricidad, plomería, gas y climatización coordinados por un solo equipo, lo que simplifica la obra y garantiza coherencia técnica entre todas las instalaciones. Cada trabajo queda documentado para futuras intervenciones.
+          </p>
+          <ul class="service-detail__list">
+            <li>Instalación eléctrica matriculada, con tableros y puesta a tierra</li>
+            <li>Plomería: agua fría, caliente, desagüe y piletas</li>
+            <li>Instalación de gas: redes, medidores y artefactos</li>
+            <li>Pre-instalación de aires acondicionados</li>
+            <li>Actualización de instalaciones en viviendas antiguas</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Proceso de Trabajo ── -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header" style="text-align: center;">
+        <span class="section-header__eyebrow">¿Cómo Trabajamos?</span>
+        <h2 class="section-header__title">De la Consulta a la Entrega</h2>
+        <div class="divider" style="margin: 20px auto;"></div>
+        <p class="section-header__desc" style="margin: 0 auto;">Un proceso claro, sin sorpresas y con acompañamiento en cada paso.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 0;">
+
+        <div style="text-align: center; padding: 28px 20px;">
+          <div style="width: 60px; height: 60px; background: var(--color-accent); color: var(--color-white); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">1</div>
+          <h4 style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Consulta Inicial</h4>
+          <p style="font-size: 0.88rem; color: var(--color-gray-dark);">Nos contactás y coordinamos una visita sin costo para evaluar tu proyecto y necesidades.</p>
+        </div>
+
+        <div style="text-align: center; padding: 28px 20px;">
+          <div style="width: 60px; height: 60px; background: var(--color-accent); color: var(--color-white); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">2</div>
+          <h4 style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Presupuesto Detallado</h4>
+          <p style="font-size: 0.88rem; color: var(--color-gray-dark);">Preparamos un presupuesto por ítem con materiales, mano de obra y cronograma estimado.</p>
+        </div>
+
+        <div style="text-align: center; padding: 28px 20px;">
+          <div style="width: 60px; height: 60px; background: var(--color-accent); color: var(--color-white); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">3</div>
+          <h4 style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Inicio de Obra</h4>
+          <p style="font-size: 0.88rem; color: var(--color-gray-dark);">Firmamos el contrato, acordamos las condiciones de pago y arrancamos en la fecha pactada.</p>
+        </div>
+
+        <div style="text-align: center; padding: 28px 20px;">
+          <div style="width: 60px; height: 60px; background: var(--color-accent); color: var(--color-white); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">4</div>
+          <h4 style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Informes Semanales</h4>
+          <p style="font-size: 0.88rem; color: var(--color-gray-dark);">Recibís fotos y un resumen del avance cada semana. Sin sorpresas ni vacíos de información.</p>
+        </div>
+
+        <div style="text-align: center; padding: 28px 20px;">
+          <div style="width: 60px; height: 60px; background: var(--color-accent); color: var(--color-white); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">5</div>
+          <h4 style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;">Entrega y Garantía</h4>
+          <p style="font-size: 0.88rem; color: var(--color-gray-dark);">Recorremos la obra juntos, firmamos el acta de recepción y dejamos documentación de garantía.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Band ── -->
+  <div class="cta-band">
+    <div class="container">
+      <div class="cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">¿Qué <em>servicio</em> necesitás?</h2>
+          <p class="cta-band__desc">Describinos tu proyecto y te preparamos un presupuesto a medida.</p>
+        </div>
+        <a href="contact.html" class="btn btn--primary" style="flex-shrink: 0;">Pedir Presupuesto</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Constructores de Confianza</span>
+          <p class="footer__tagline">Empresa familiar tucumana comprometida con la calidad, los plazos y la satisfacción de cada cliente.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="services.html">Servicios</a></li>
+            <li><a href="projects.html">Proyectos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Servicios</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Obra Nueva</a></li>
+            <li><a href="services.html">Reformas</a></li>
+            <li><a href="services.html">Ampliaciones</a></li>
+            <li><a href="services.html">Techos y Cubiertas</a></li>
+            <li><a href="services.html">Instalaciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contacto</div>
+          <div class="footer__contact-item"><span>📍</span><span>Av. Sarmiento 1240, San Miguel de Tucumán</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>(0381) 4 555-1234</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.com.ar</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Lunes a Viernes, 8 a 18 hs</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Todos los derechos reservados.</span>
+        <span class="footer__badge">Prototipo Demo — Contenido Ilustrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn.addEventListener('click', () => drawer.classList.toggle('open'));
+  </script>
+
+</body>
+</html>

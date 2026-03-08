@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyectos — Gerardo Construcciones</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Projects-page-specific overrides */
+    .projects-grid { margin-top: 0; }
+    [data-filter] { display: none; }
+    [data-filter].visible { display: block; }
+  </style>
+</head>
+<body class="page-body">
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Desde 1998 · Tucumán, Argentina</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="projects.html" class="active">Proyectos</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta">Contacto</a></li>
+      </ul>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Inicio</a>
+    <a href="about.html">Nosotros</a>
+    <a href="services.html">Servicios</a>
+    <a href="projects.html" class="active">Proyectos</a>
+    <a href="contact.html">Contacto</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-proj-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Proyectos</span>
+        </div>
+        <h1 class="hero__title">Nuestros <em>Proyectos</em></h1>
+        <p class="hero__desc">Un vistazo a las obras que estamos ejecutando y las que ya entregamos. Cada una con su historia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects Section ── -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+        <button class="filter-btn active" data-target="all">Todos</button>
+        <button class="filter-btn" data-target="active">En Ejecución</button>
+        <button class="filter-btn" data-target="completed">Entregados</button>
+        <button class="filter-btn" data-target="planning">En Planificación</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- ─── PROYECTO 1 — EN EJECUCIÓN ─── -->
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p1/600/400" alt="Vivienda Barrio Norte" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">En Ejecución</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">San Miguel de Tucumán · Barrio Norte</div>
+            <div class="project-card__title">Vivienda Unifamiliar Barrio Norte</div>
+            <div class="project-card__type">Obra nueva · 180 m² · Planta baja + Alta</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Instalaciones</span>
+              <span class="progress-label__pct">65%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Inicio: Mar 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 2 — EN EJECUCIÓN ─── -->
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p2/600/400" alt="Local Gastronómico Yerba Buena" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">En Ejecución</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Yerba Buena · Zona Centro</div>
+            <div class="project-card__title">Local Gastronómico Centro</div>
+            <div class="project-card__type">Reforma integral · 320 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Estructura</span>
+              <span class="progress-label__pct">30%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 30%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Inicio: Ene 2026</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 3 — EN EJECUCIÓN ─── -->
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p3/600/400" alt="Dúplex Alberdi" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">En Ejecución</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">San Miguel de Tucumán · Alberdi</div>
+            <div class="project-card__title">Dúplex de Inversión Alberdi</div>
+            <div class="project-card__type">Obra nueva · 2 unidades · 90 m² c/u</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Techos</span>
+              <span class="progress-label__pct">50%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Inicio: Jul 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 4 — EN EJECUCIÓN ─── -->
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p4/600/400" alt="Quincho en Lomas de Tafí" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">En Ejecución</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Lomas de Tafí</div>
+            <div class="project-card__title">Quincho y Ampliación Familiar</div>
+            <div class="project-card__type">Ampliación · 45 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Aberturas</span>
+              <span class="progress-label__pct">75%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Inicio: Oct 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 5 — PLANIFICACIÓN ─── -->
+        <div class="project-card" data-filter="planning">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p5/600/400" alt="Edificio de Oficinas" loading="lazy" />
+            <span class="project-card__badge project-card__badge--planning">En Planificación</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">San Miguel de Tucumán · Microcentro</div>
+            <div class="project-card__title">Edificio de Oficinas 4 Pisos</div>
+            <div class="project-card__type">Obra nueva comercial · 1.200 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-charcoal-3);">Proyecto en revisión</span>
+              <span class="progress-label__pct">—</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Inicio estimado: Abr 2026</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 6 — ENTREGADO ─── -->
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p6/600/400" alt="Casa Tafí Viejo entregada" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Entregado</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Tafí Viejo</div>
+            <div class="project-card__title">Ampliación Casa Familiar</div>
+            <div class="project-card__type">Ampliación · 60 m² · Dormitorio + Baño</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Terminado</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--complete" style="width: 100%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Entrega: Nov 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 7 — ENTREGADO ─── -->
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p7/600/400" alt="Vivienda entregada Banda del Río Salí" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Entregado</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Banda del Río Salí</div>
+            <div class="project-card__title">Vivienda Planta Baja Completa</div>
+            <div class="project-card__type">Obra nueva · 140 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Terminado</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--complete" style="width: 100%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Entrega: Sep 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 8 — ENTREGADO ─── -->
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p8/600/400" alt="Local comercial entregado" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Entregado</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Yerba Buena · Avenida Aconquija</div>
+            <div class="project-card__title">Local Comercial Av. Aconquija</div>
+            <div class="project-card__type">Obra nueva · 85 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Terminado</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--complete" style="width: 100%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Entrega: Jun 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── PROYECTO 9 — ENTREGADO ─── -->
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p9/600/400" alt="Techo reformado" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Entregado</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">San Miguel de Tucumán · Villa Carmela</div>
+            <div class="project-card__title">Reforma de Techo y Fachada</div>
+            <div class="project-card__type">Reforma · Cubierta + Pintura exterior</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Terminado</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill--complete" style="width: 100%;"></div>
+            </div>
+            <div class="project-card__footer">
+              <span>Entrega: Mar 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">Ver detalle →</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /projects-grid -->
+
+      <!-- No results message (hidden by default) -->
+      <div id="noResults" style="display:none; text-align:center; padding: 60px 0;">
+        <p style="font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-mid);">No hay proyectos en esta categoría todavía.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA Band ── -->
+  <div class="cta-band">
+    <div class="container">
+      <div class="cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">¿Querés que tu proyecto esté <em>aquí</em>?</h2>
+          <p class="cta-band__desc">Contactanos y arrancamos con el presupuesto de tu obra.</p>
+        </div>
+        <a href="contact.html" class="btn btn--primary" style="flex-shrink: 0;">Solicitar Presupuesto</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Constructores de Confianza</span>
+          <p class="footer__tagline">Empresa familiar tucumana comprometida con la calidad, los plazos y la satisfacción de cada cliente.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="services.html">Servicios</a></li>
+            <li><a href="projects.html">Proyectos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Servicios</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Obra Nueva</a></li>
+            <li><a href="services.html">Reformas</a></li>
+            <li><a href="services.html">Ampliaciones</a></li>
+            <li><a href="services.html">Techos y Cubiertas</a></li>
+            <li><a href="services.html">Instalaciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contacto</div>
+          <div class="footer__contact-item"><span>📍</span><span>Av. Sarmiento 1240, San Miguel de Tucumán</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>(0381) 4 555-1234</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.com.ar</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Lunes a Viernes, 8 a 18 hs</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Todos los derechos reservados.</span>
+        <span class="footer__badge">Prototipo Demo — Contenido Ilustrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn.addEventListener('click', () => drawer.classList.toggle('open'));
+
+    // Filter logic
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card[data-filter]');
+    const noResults = document.getElementById('noResults');
+
+    function applyFilter(target) {
+      let visible = 0;
+      cards.forEach(card => {
+        if (target === 'all' || card.dataset.filter === target) {
+          card.classList.add('visible');
+          visible++;
+        } else {
+          card.classList.remove('visible');
+        }
+      });
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.dataset.target);
+      });
+    });
+
+    // Show all on load
+    applyFilter('all');
+  </script>
+
+</body>
+</html>

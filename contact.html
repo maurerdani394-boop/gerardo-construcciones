@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — Gerardo Construcciones</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Success Message ── */
+    .form-success {
+      display: none;
+      padding: 20px 24px;
+      background: rgba(74,124,89,0.1);
+      border: 1px solid var(--color-success);
+      border-left: 4px solid var(--color-success);
+      color: var(--color-success);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border-bottom: 1px solid var(--color-stone-light);
+      overflow: hidden;
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid var(--color-stone-light);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 18px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-charcoal);
+    }
+
+    .faq-question:hover { color: var(--color-accent); }
+
+    .faq-arrow {
+      flex-shrink: 0;
+      color: var(--color-accent);
+      font-size: 1.1rem;
+      transition: transform var(--transition);
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-answer p {
+      padding: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--color-gray-dark);
+      max-width: 60ch;
+    }
+
+    /* ── Required star ── */
+    .form-group label span {
+      color: var(--color-accent);
+      margin-left: 2px;
+    }
+
+    /* ── Checkbox ── */
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--color-gray-dark);
+    }
+
+    .form-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="page-body">
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Desde 1998 · Tucumán, Argentina</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="projects.html">Proyectos</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta active">Contacto</a></li>
+      </ul>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Inicio</a>
+    <a href="about.html">Nosotros</a>
+    <a href="services.html">Servicios</a>
+    <a href="projects.html">Proyectos</a>
+    <a href="contact.html" class="active">Contacto</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-contact-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Contacto</span>
+        </div>
+        <h1 class="hero__title">Hablemos de tu <em>Proyecto</em></h1>
+        <p class="hero__desc">Completá el formulario o comunicate directamente con nosotros. Respondemos en menos de 24 horas hábiles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Main ── -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- ── Form ── -->
+        <div>
+          <span class="section-header__eyebrow">Formulario de Contacto</span>
+          <h2 style="margin-bottom: 8px;">Solicitud de Presupuesto</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark); font-size: 0.92rem; margin-bottom: 32px; max-width: 54ch;">
+            Completá los datos y nos comunicamos a la brevedad para coordinar una visita gratuita y preparar tu presupuesto detallado.
+          </p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre <span>*</span></label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido <span>*</span></label>
+                <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefono">Teléfono / WhatsApp <span>*</span></label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej: 381 4 555-0000" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="servicio">Tipo de servicio que necesitás <span>*</span></label>
+              <select id="servicio" name="servicio" required>
+                <option value="" disabled selected>Seleccioná una opción</option>
+                <option value="obra-nueva">Obra Nueva (construcción desde cero)</option>
+                <option value="reforma">Reforma y Refacción</option>
+                <option value="ampliacion">Ampliación de vivienda</option>
+                <option value="techo">Techos y Cubiertas</option>
+                <option value="instalaciones">Instalaciones (eléctrica / sanitaria / gas)</option>
+                <option value="consulta">Consulta general</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ubicacion">Ubicación de la obra</label>
+              <input type="text" id="ubicacion" name="ubicacion" placeholder="Barrio, localidad o dirección aproximada" />
+            </div>
+
+            <div class="form-group">
+              <label for="superficie">Superficie aproximada (m²)</label>
+              <input type="text" id="superficie" name="superficie" placeholder="Ej: 150 m² o 'no sé todavía'" />
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Descripción del proyecto <span>*</span></label>
+              <textarea id="mensaje" name="mensaje" placeholder="Contanos qué querés hacer, cuándo pensás arrancar y cualquier detalle que te parezca útil..." required></textarea>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="acepto" name="acepto" required />
+              <label for="acepto" style="font-weight: 400; font-size: 0.85rem; color: var(--color-gray-dark); text-transform: none; letter-spacing: 0; cursor: pointer;">
+                Acepto que Gerardo Construcciones me contacte para responder esta consulta. No compartimos tus datos con terceros.
+              </label>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn--primary" style="width: 100%;">Enviar Solicitud</button>
+            </div>
+
+            <div class="form-success" id="formSuccess">
+              ✓ &nbsp; ¡Mensaje enviado! Nos comunicaremos a la brevedad.
+            </div>
+
+          </form>
+        </div>
+
+        <!-- ── Contact Info ── -->
+        <div>
+          <span class="section-header__eyebrow">Contacto Directo</span>
+          <h2 style="margin-bottom: 8px;">Estamos a tu Disposición</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark); font-size: 0.92rem; margin-bottom: 36px; max-width: 44ch;">
+            Si preferís hablar directamente, llámanos o mandanos un mensaje de WhatsApp. Atendemos de lunes a viernes.
+          </p>
+
+          <div class="contact-info">
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📞</div>
+              <div>
+                <div class="contact-info__label">Teléfono / WhatsApp</div>
+                <div class="contact-info__value">(0381) 4 555-1234<br />(0381) 15 555-5678</div>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">✉️</div>
+              <div>
+                <div class="contact-info__label">Correo Electrónico</div>
+                <div class="contact-info__value">info@gerardoconstrucciones.com.ar<br />presupuestos@gerardoconstrucciones.com.ar</div>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📍</div>
+              <div>
+                <div class="contact-info__label">Oficina / Estudio</div>
+                <div class="contact-info__value">Av. Sarmiento 1240, Piso 2<br />San Miguel de Tucumán (T4000)</div>
+              </div>
+            </div>
+
+            <div class="contact-info__item">
+              <div class="contact-info__icon">🕐</div>
+              <div>
+                <div class="contact-info__label">Horario de Atención</div>
+                <div class="contact-info__value">Lunes a Viernes: 8:00 — 18:00 hs<br />Sábados: 9:00 — 13:00 hs (con cita previa)</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="contact-map" style="margin-top: 32px;">
+            <span>Mapa — Av. Sarmiento 1240, Tucumán</span>
+          </div>
+
+          <!-- Response Promise -->
+          <div style="margin-top: 24px; padding: 16px 20px; background: var(--color-cream); border: 1px solid var(--color-stone-light);">
+            <p style="font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-charcoal); margin-bottom: 4px;">Nuestro compromiso</p>
+            <p style="font-size: 0.88rem; color: var(--color-gray-dark); max-width: 100%;">Respondemos toda consulta dentro de las <strong>24 horas hábiles</strong>. Si es urgente, llamanos directamente.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__eyebrow">Preguntas Frecuentes</span>
+        <h2 class="section-header__title">Dudas Comunes</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div style="max-width: 720px;">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿El presupuesto tiene algún costo?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. La visita a la obra y la preparación del presupuesto son completamente gratuitas y sin compromiso. Coordinamos una visita para evaluar el proyecto y dentro de los 5 días hábiles tenés el presupuesto detallado.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Trabajan con crédito hipotecario?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí. Trabajamos con varias líneas de crédito bancario y podemos acompañarte en la gestión de documentación técnica que exige el banco (planos, presupuesto certificado, etc.).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿En qué zonas de Tucumán trabajan?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Cubrimos todo el Gran Tucumán: San Miguel, Yerba Buena, Tafí Viejo, Banda del Río Salí, Lomas de Tafí y localidades aledañas. Para proyectos en el interior de la provincia consultarnos.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Incluye la dirección de obra y los planos?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, en las obras nuevas la dirección técnica está incluida. Si necesitás planos aprobados por el municipio, lo gestionamos como parte del servicio integral (puede tener un costo adicional según la localidad).</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cómo puedo seguir el avance de mi obra?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Enviamos un informe fotográfico semanal por WhatsApp o correo electrónico. También podés visitar la obra cuando quieras, con aviso previo de 24 horas. Para obras especiales, habilitamos una página de seguimiento como la que ves en esta web.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            ¿Tienen garantía sobre los trabajos?
+            <span class="faq-arrow">▾</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí. Todos nuestros trabajos tienen garantía por escrito: 1 año en terminaciones y 5 años en estructura. Ante cualquier inconveniente post-entrega, respondemos dentro de los 5 días hábiles de recibido el reclamo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Constructores de Confianza</span>
+          <p class="footer__tagline">Empresa familiar tucumana comprometida con la calidad, los plazos y la satisfacción de cada cliente.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="services.html">Servicios</a></li>
+            <li><a href="projects.html">Proyectos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Servicios</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Obra Nueva</a></li>
+            <li><a href="services.html">Reformas</a></li>
+            <li><a href="services.html">Ampliaciones</a></li>
+            <li><a href="services.html">Techos y Cubiertas</a></li>
+            <li><a href="services.html">Instalaciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contacto</div>
+          <div class="footer__contact-item"><span>📍</span><span>Av. Sarmiento 1240, San Miguel de Tucumán</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>(0381) 4 555-1234</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.com.ar</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Lunes a Viernes, 8 a 18 hs</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Todos los derechos reservados.</span>
+        <span class="footer__badge">Prototipo Demo — Contenido Ilustrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+
+    // Form demo submit
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.style.display = 'block';
+      form.querySelector('button[type="submit"]').textContent = 'Mensaje enviado';
+      form.querySelector('button[type="submit"]').style.background = 'var(--color-success)';
+      form.querySelector('button[type="submit"]').style.borderColor = 'var(--color-success)';
+      form.querySelector('button[type="submit"]').disabled = true;
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

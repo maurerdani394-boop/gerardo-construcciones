@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros — Gerardo Construcciones</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+
+  <!-- ── Navigation ── -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Desde 1998 · Tucumán, Argentina</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html" class="active">Nosotros</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="projects.html">Proyectos</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta">Contacto</a></li>
+      </ul>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Inicio</a>
+    <a href="about.html" class="active">Nosotros</a>
+    <a href="services.html">Servicios</a>
+    <a href="projects.html">Proyectos</a>
+    <a href="contact.html">Contacto</a>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-about-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Nosotros</span>
+        </div>
+        <h1 class="hero__title">Nuestra <em>Historia</em></h1>
+        <p class="hero__desc">Un equipo familiar con más de 25 años construyendo hogares y sueños en Tucumán.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Historia ── -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="about-intro">
+        <div>
+          <span class="section-header__eyebrow">Nuestra Historia</span>
+          <h2>Construyendo Tucumán desde 1998</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark); margin-bottom: 16px;">
+            Todo comenzó con una camioneta, tres albañiles y la convicción de Gerardo Molina de que se podía hacer construcción seria, honesta y de calidad en el norte argentino. Los primeros años fueron de trabajo barrio por barrio, ganando la confianza de vecinos que hoy son amigos y que nos siguen recomendando.
+          </p>
+          <p style="color: var(--color-gray-dark); margin-bottom: 16px;">
+            Con el tiempo, sumamos profesionales: arquitectos, ingenieros, plomeros e instaladores eléctricos que comparten nuestra filosofía de trabajo. Hoy somos un equipo de 18 personas estables, con subcontratistas de confianza para especialidades puntuales.
+          </p>
+          <p style="color: var(--color-gray-dark); margin-bottom: 32px;">
+            La empresa sigue siendo familiar: Gerardo dirige la parte técnica, su hijo Nicolás lleva la gestión de proyectos y la administración, y su hermana Laura atiende a los clientes. Lo familiar no es solo un eslogan; es la razón por la que cada obra recibe el mismo cuidado que pondríamos en la nuestra propia.
+          </p>
+          <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+            <div>
+              <div style="font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-accent);">1998</div>
+              <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-mid);">Año de Fundación</div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-accent);">18</div>
+              <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-mid);">Personas en el Equipo</div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-accent);">180+</div>
+              <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gray-mid);">Obras Completadas</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img class="about-intro__img" src="https://picsum.photos/seed/gc-about2/700/520" alt="Gerardo Molina en obra" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Valores ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__eyebrow">Nuestros Pilares</span>
+        <h2 class="section-header__title">Lo Que Nos Define</h2>
+        <div class="divider"></div>
+        <p class="section-header__desc">Valores que guían cada decisión, desde la cotización hasta la entrega de llaves.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-card__icon">🏛️</div>
+          <div class="value-card__title">Solidez Técnica</div>
+          <p class="value-card__text">Materiales certificados, controles de calidad en cada etapa y dirección técnica profesional en todas las obras.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🤝</div>
+          <div class="value-card__title">Transparencia</div>
+          <p class="value-card__text">Presupuestos detallados, informes de avance semanales y comunicación directa con el propietario en todo momento.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">📅</div>
+          <div class="value-card__title">Cumplimiento de Plazos</div>
+          <p class="value-card__text">Establecemos cronogramas realistas y los cumplimos. Si hay imprevistos, informamos de inmediato y buscamos soluciones.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🌿</div>
+          <div class="value-card__title">Responsabilidad Local</div>
+          <p class="value-card__text">Compramos materiales a proveedores locales, contratamos mano de obra del barrio y cuidamos el ambiente de trabajo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Equipo ── -->
+  <section class="section section--stone">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__eyebrow">El Equipo</span>
+        <h2 class="section-header__title">Las Personas detrás de cada Obra</h2>
+        <div class="divider"></div>
+        <p class="section-header__desc">Profesionales tucumanos con experiencia, vocación y orgullo por el trabajo bien hecho.</p>
+      </div>
+
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team1/300/300" alt="Gerardo Molina" loading="lazy" />
+          </div>
+          <div class="team-card__name">Gerardo Molina</div>
+          <div class="team-card__role">Fundador · Director Técnico</div>
+          <p class="team-card__bio">Maestro Mayor de Obras con 30 años de trayectoria. Supervisa cada proyecto de principio a fin.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team2/300/300" alt="Nicolás Molina" loading="lazy" />
+          </div>
+          <div class="team-card__name">Nicolás Molina</div>
+          <div class="team-card__role">Jefe de Proyectos</div>
+          <p class="team-card__bio">Arquitecto UNT. Coordina cronogramas, subcontratistas y comunicación con clientes.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team3/300/300" alt="Laura Molina" loading="lazy" />
+          </div>
+          <div class="team-card__name">Laura Molina</div>
+          <div class="team-card__role">Administración y Clientes</div>
+          <p class="team-card__bio">Gestiona presupuestos, contratos y el seguimiento comercial de cada obra.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team4/300/300" alt="Roberto Juárez" loading="lazy" />
+          </div>
+          <div class="team-card__name">Roberto Juárez</div>
+          <div class="team-card__role">Capataz de Obra</div>
+          <p class="team-card__bio">20 años de oficio. Lidera las cuadrillas con exigencia, seguridad y compañerismo.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team5/300/300" alt="Ana Terán" loading="lazy" />
+          </div>
+          <div class="team-card__name">Ana Terán</div>
+          <div class="team-card__role">Diseño de Interiores</div>
+          <p class="team-card__bio">Asesora a clientes en terminaciones, colores y acabados para un resultado de revista.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-card__img-wrap">
+            <img class="team-card__img" src="https://picsum.photos/seed/gc-team6/300/300" alt="Carlos Paz" loading="lazy" />
+          </div>
+          <div class="team-card__name">Carlos Paz</div>
+          <div class="team-card__role">Instalaciones Eléctricas</div>
+          <p class="team-card__bio">Electricista matriculado. Especialista en instalaciones residenciales y domótica básica.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Línea de Tiempo ── -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__eyebrow">Trayectoria</span>
+        <h2 class="section-header__title" style="color: var(--color-white);">Hitos de la Empresa</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0; max-width: 640px;">
+
+        <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 36px; position: relative;">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0;"></div>
+            <div style="width: 2px; flex: 1; background: var(--color-charcoal-3); margin-top: 6px; min-height: 40px;"></div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--color-accent); margin-bottom: 4px;">1998</div>
+            <div style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-white); text-transform: uppercase; margin-bottom: 6px;">Fundación de la Empresa</div>
+            <p style="font-size: 0.88rem; color: var(--color-gray-mid); max-width: 48ch;">Gerardo Molina inicia operaciones con un equipo de tres personas y las primeras obras en barrio Jardín.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 36px; position: relative;">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0;"></div>
+            <div style="width: 2px; flex: 1; background: var(--color-charcoal-3); margin-top: 6px; min-height: 40px;"></div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--color-accent); margin-bottom: 4px;">2005</div>
+            <div style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-white); text-transform: uppercase; margin-bottom: 6px;">Primera Obra Comercial</div>
+            <p style="font-size: 0.88rem; color: var(--color-gray-mid); max-width: 48ch;">Construcción de un local gastronómico de 400 m² en el centro. Primer proyecto de envergadura comercial.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 36px; position: relative;">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0;"></div>
+            <div style="width: 2px; flex: 1; background: var(--color-charcoal-3); margin-top: 6px; min-height: 40px;"></div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--color-accent); margin-bottom: 4px;">2012</div>
+            <div style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-white); text-transform: uppercase; margin-bottom: 6px;">Incorporación Arquitectura</div>
+            <p style="font-size: 0.88rem; color: var(--color-gray-mid); max-width: 48ch;">Se suma el Arq. Nicolás Molina al equipo, elevando la calidad de diseño y gestión de cada proyecto.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 36px; position: relative;">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0;"></div>
+            <div style="width: 2px; flex: 1; background: var(--color-charcoal-3); margin-top: 6px; min-height: 40px;"></div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--color-accent); margin-bottom: 4px;">2018</div>
+            <div style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-white); text-transform: uppercase; margin-bottom: 6px;">100 Obras Completadas</div>
+            <p style="font-size: 0.88rem; color: var(--color-gray-mid); max-width: 48ch;">Hito histórico: la empresa celebra su obra número 100 con una festejo en el barrio donde todo comenzó.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 24px; align-items: flex-start;">
+          <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 14px; height: 14px; border-radius: 50%; background: var(--color-white); flex-shrink: 0; border: 3px solid var(--color-accent);"></div>
+          </div>
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.72rem; letter-spacing: 0.16em; color: var(--color-accent); margin-bottom: 4px;">Hoy</div>
+            <div style="font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--color-white); text-transform: uppercase; margin-bottom: 6px;">Crecimiento Sostenido</div>
+            <p style="font-size: 0.88rem; color: var(--color-gray-mid); max-width: 48ch;">18 personas, 12 proyectos simultáneos y la misma filosofía de siempre: hacer bien lo que hacemos.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Band ── -->
+  <div class="cta-band">
+    <div class="container">
+      <div class="cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">Sumate a nuestros <em>clientes</em></h2>
+          <p class="cta-band__desc">Más de 180 familias y empresas ya confiaron en nosotros. ¿Sos el próximo?</p>
+        </div>
+        <a href="contact.html" class="btn btn--primary" style="flex-shrink: 0;">Contactanos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Constructores de Confianza</span>
+          <p class="footer__tagline">Empresa familiar tucumana comprometida con la calidad, los plazos y la satisfacción de cada cliente.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navegación</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="about.html">Nosotros</a></li>
+            <li><a href="services.html">Servicios</a></li>
+            <li><a href="projects.html">Proyectos</a></li>
+            <li><a href="contact.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Servicios</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Obra Nueva</a></li>
+            <li><a href="services.html">Reformas</a></li>
+            <li><a href="services.html">Ampliaciones</a></li>
+            <li><a href="services.html">Techos y Cubiertas</a></li>
+            <li><a href="services.html">Instalaciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contacto</div>
+          <div class="footer__contact-item"><span>📍</span><span>Av. Sarmiento 1240, San Miguel de Tucumán</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>(0381) 4 555-1234</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.com.ar</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Lunes a Viernes, 8 a 18 hs</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Todos los derechos reservados.</span>
+        <span class="footer__badge">Prototipo Demo — Contenido Ilustrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn.addEventListener('click', () => drawer.classList.toggle('open'));
+  </script>
+
+</body>
+</html>

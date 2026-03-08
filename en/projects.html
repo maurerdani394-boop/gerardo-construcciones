@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Gerardo Construcciones, Mallorca</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    [data-filter] { display: none; }
+    [data-filter].visible { display: block; }
+  </style>
+</head>
+<body class="page-body">
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Since 1998 · Felanitx, Mallorca</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta">Contact</a></li>
+      </ul>
+      <div class="nav__lang">
+        <a href="../es/projects.html" class="lang-btn">ES</a>
+        <span class="lang-btn active">EN</span>
+        <a href="../de/projects.html" class="lang-btn">DE</a>
+      </div>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="contact.html">Contact</a>
+    <div class="nav__drawer-lang">
+      <a href="../es/projects.html" class="lang-btn">🇪🇸 ES</a>
+      <span class="lang-btn active">🇬🇧 EN</span>
+      <a href="../de/projects.html" class="lang-btn">🇩🇪 DE</a>
+    </div>
+  </div>
+
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-proj-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Projects</span>
+        </div>
+        <h1 class="hero__title">Our <em>Projects</em></h1>
+        <p class="hero__desc">Active builds and completed handovers across Felanitx, Santanyí, Cala d'Or, Porto Cristo, Manacor and Ses Salines — southeast Mallorca.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-target="all">All</button>
+        <button class="filter-btn" data-target="active">In Progress</button>
+        <button class="filter-btn" data-target="completed">Completed</button>
+        <button class="filter-btn" data-target="planning">In Planning</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p1/600/400" alt="Detached house Portocolom" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">In Progress</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Portocolom, Felanitx</div>
+            <div class="project-card__title">Detached House, Portocolom</div>
+            <div class="project-card__type">New build · 180 m² · Ground + First floor</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Windows & Doors</span>
+              <span class="progress-label__pct">65%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
+            <div class="project-card__footer">
+              <span>Started: Mar 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p2/600/400" alt="Restaurant Cala d'Or" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">In Progress</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Cala d'Or, Santanyí</div>
+            <div class="project-card__title">Restaurant Refurbishment, Cala d'Or</div>
+            <div class="project-card__type">Full renovation · 320 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Structure</span>
+              <span class="progress-label__pct">30%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 30%;"></div></div>
+            <div class="project-card__footer">
+              <span>Started: Jan 2026</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p3/600/400" alt="Semi-detached Santanyí" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">In Progress</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Santanyí</div>
+            <div class="project-card__title">Investment Duplex, Santanyí</div>
+            <div class="project-card__type">New build · 2 units · 90 m² each</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Roofing</span>
+              <span class="progress-label__pct">50%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+            <div class="project-card__footer">
+              <span>Started: Jul 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="active">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p4/600/400" alt="Pool Ses Salines" loading="lazy" />
+            <span class="project-card__badge project-card__badge--active">In Progress</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Ses Salines</div>
+            <div class="project-card__title">Pool & Covered Terrace Extension</div>
+            <div class="project-card__type">Pool + Extension · 45 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase">Windows & Doors</span>
+              <span class="progress-label__pct">75%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+            <div class="project-card__footer">
+              <span>Started: Oct 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="planning">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p5/600/400" alt="Finca S'Horta" loading="lazy" />
+            <span class="project-card__badge project-card__badge--planning">In Planning</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">S'Horta, Felanitx</div>
+            <div class="project-card__title">Marès Stone Finca Restoration</div>
+            <div class="project-card__type">Heritage restoration · 350 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-charcoal-3);">Planning phase</span>
+              <span class="progress-label__pct">—</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+            <div class="project-card__footer">
+              <span>Est. start: Apr 2026</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p6/600/400" alt="Finca Santanyí completed" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Completed</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Santanyí</div>
+            <div class="project-card__title">Finca Restoration, Santanyí</div>
+            <div class="project-card__type">Restoration · Marès stone · 200 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Complete</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill progress-fill--complete" style="width: 100%;"></div></div>
+            <div class="project-card__footer">
+              <span>Handed over: Nov 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p7/600/400" alt="House Porto Cristo" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Completed</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Porto Cristo, Manacor</div>
+            <div class="project-card__title">Single-storey House, Porto Cristo</div>
+            <div class="project-card__type">New build · 140 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Complete</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill progress-fill--complete" style="width: 100%;"></div></div>
+            <div class="project-card__footer">
+              <span>Handed over: Sep 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p8/600/400" alt="Commercial unit Manacor" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Completed</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Manacor</div>
+            <div class="project-card__title">Commercial Unit, Manacor Town Centre</div>
+            <div class="project-card__type">New build · 85 m²</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Complete</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill progress-fill--complete" style="width: 100%;"></div></div>
+            <div class="project-card__footer">
+              <span>Handed over: Jun 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-filter="completed">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="https://picsum.photos/seed/gc-p9/600/400" alt="Renovation Felanitx old town" loading="lazy" />
+            <span class="project-card__badge project-card__badge--completed">Completed</span>
+          </div>
+          <div class="project-card__body">
+            <div class="project-card__location">Felanitx Old Town</div>
+            <div class="project-card__title">Full Renovation, Felanitx Old Town</div>
+            <div class="project-card__type">Renovation · Marès façade + Interiors</div>
+            <div class="progress-label">
+              <span class="progress-label__phase" style="color: var(--color-success);">Complete</span>
+              <span class="progress-label__pct">100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill progress-fill--complete" style="width: 100%;"></div></div>
+            <div class="project-card__footer">
+              <span>Handed over: Mar 2025</span>
+              <a href="project-demo.html" style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">View detail →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="noResults" style="display:none; text-align:center; padding: 60px 0;">
+        <p style="font-family: var(--font-heading); font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gray-mid);">No projects in this category yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="container">
+      <div class="cta-band__inner">
+        <div>
+          <h2 class="cta-band__title">Want your project <em>here</em>?</h2>
+          <p class="cta-band__desc">Get in touch for a free site visit and quote — wherever you are based.</p>
+        </div>
+        <a href="contact.html" class="btn btn--primary" style="flex-shrink: 0;">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Trusted Builders Since 1998</span>
+          <p class="footer__tagline">A family-run Mallorcan building company committed to quality craftsmanship and clear communication across southeast Mallorca.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navigation</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Services</div>
+          <ul class="footer__links">
+            <li><a href="services.html">New Builds</a></li>
+            <li><a href="services.html">Renovations</a></li>
+            <li><a href="services.html">Finca Restoration</a></li>
+            <li><a href="services.html">Pools & Outdoors</a></li>
+            <li><a href="services.html">International Owners</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Contact</div>
+          <div class="footer__contact-item"><span>📍</span><span>Carrer Major 12, Felanitx, Mallorca</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>+34 971 58 10 23</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.es</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Monday–Friday, 8am–6pm</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. All rights reserved.</span>
+        <span class="footer__badge">Demo Prototype — Illustrative Content</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    btn.addEventListener('click', () => drawer.classList.toggle('open'));
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card[data-filter]');
+    const noResults = document.getElementById('noResults');
+
+    function applyFilter(target) {
+      let visible = 0;
+      cards.forEach(card => {
+        if (target === 'all' || card.dataset.filter === target) { card.classList.add('visible'); visible++; }
+        else { card.classList.remove('visible'); }
+      });
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        filterBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        applyFilter(b.dataset.target);
+      });
+    });
+
+    applyFilter('all');
+  </script>
+</body>
+</html>

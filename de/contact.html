@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt — Gerardo Construcciones, Mallorca</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .form-success { display: none; padding: 20px 24px; background: rgba(74,124,89,0.1); border: 1px solid var(--color-success); border-left: 4px solid var(--color-success); color: var(--color-success); font-family: var(--font-heading); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 16px; }
+    .faq-item { border-bottom: 1px solid var(--color-stone-light); overflow: hidden; }
+    .faq-item:first-child { border-top: 1px solid var(--color-stone-light); }
+    .faq-question { width: 100%; background: none; border: none; text-align: left; padding: 18px 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-charcoal); }
+    .faq-question:hover { color: var(--color-accent); }
+    .faq-arrow { flex-shrink: 0; color: var(--color-accent); font-size: 1.1rem; transition: transform var(--transition); }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-item.open .faq-answer { max-height: 220px; }
+    .faq-answer p { padding: 0 0 18px; font-size: 0.92rem; color: var(--color-gray-dark); max-width: 60ch; }
+    .form-group label span { color: var(--color-accent); margin-left: 2px; }
+    .form-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--color-gray-dark); }
+    .form-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-accent); flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+  </style>
+</head>
+<body class="page-body">
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Gerardo Construcciones</span>
+        <span class="nav__logo-tag">Seit 1998 · Felanitx, Mallorca</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="about.html">Über uns</a></li>
+        <li><a href="services.html">Leistungen</a></li>
+        <li><a href="projects.html">Projekte</a></li>
+        <li><a href="contact.html" class="btn btn--primary btn--sm nav__cta active">Kontakt</a></li>
+      </ul>
+      <div class="nav__lang">
+        <a href="../es/contact.html" class="lang-btn">ES</a>
+        <a href="../en/contact.html" class="lang-btn">EN</a>
+        <span class="lang-btn active">DE</span>
+      </div>
+      <button class="nav__hamburger" id="menuBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav__drawer" id="navDrawer">
+    <a href="index.html">Start</a>
+    <a href="about.html">Über uns</a>
+    <a href="services.html">Leistungen</a>
+    <a href="projects.html">Projekte</a>
+    <a href="contact.html" class="active">Kontakt</a>
+    <div class="nav__drawer-lang">
+      <a href="../es/contact.html" class="lang-btn">🇪🇸 ES</a>
+      <a href="../en/contact.html" class="lang-btn">🇬🇧 EN</a>
+      <span class="lang-btn active">🇩🇪 DE</span>
+    </div>
+  </div>
+
+  <section class="hero hero--short">
+    <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/gc-contact-hero/1600/600');"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="breadcrumb">
+          <a href="index.html">Start</a>
+          <span class="breadcrumb__sep">/</span>
+          <span class="breadcrumb__current">Kontakt</span>
+        </div>
+        <h1 class="hero__title">Sprechen Sie mit uns über Ihr <em>Projekt</em></h1>
+        <p class="hero__desc">Füllen Sie das Formular aus oder rufen Sie uns direkt an. Wir sprechen Deutsch — Sie erreichen immer jemanden, der Ihnen helfen kann. Wir antworten innerhalb von 24 Arbeitsstunden.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div>
+          <span class="section-header__eyebrow">Anfrage-Formular</span>
+          <h2 style="margin-bottom: 8px;">Angebot anfordern</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark); font-size: 0.92rem; margin-bottom: 32px; max-width: 54ch;">Füllen Sie Ihre Angaben aus und wir vereinbaren einen kostenlosen Ortstermin — oder ein Videogespräch, falls Sie sich aktuell nicht auf der Insel befinden — und erstellen Ihnen ein detailliertes Angebot.</p>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Vorname <span>*</span></label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ihr Vorname" required />
+              </div>
+              <div class="form-group">
+                <label for="apellido">Nachname <span>*</span></label>
+                <input type="text" id="apellido" name="apellido" placeholder="Ihr Nachname" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefono">Telefon / WhatsApp <span>*</span></label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+49 170 000 0000" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-Mail-Adresse</label>
+                <input type="email" id="email" name="email" placeholder="ihre@email.de" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="servicio">Art der gewünschten Leistung <span>*</span></label>
+              <select id="servicio" name="servicio" required>
+                <option value="" disabled selected>Bitte auswählen</option>
+                <option value="new-build">Neubau</option>
+                <option value="renovation">Renovierung / Sanierung</option>
+                <option value="extension">Anbau / Erweiterung</option>
+                <option value="finca">Restaurierung mallorquinischer Finca</option>
+                <option value="pool">Pool & Außenanlagen</option>
+                <option value="services">Sanitär / Elektro / Gas</option>
+                <option value="international">Rundum-Betreuung für ausländische Eigentümer</option>
+                <option value="other">Sonstiges / Allgemeine Anfrage</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ubicacion">Lage der Immobilie auf Mallorca</label>
+              <input type="text" id="ubicacion" name="ubicacion" placeholder="z. B. Felanitx, Santanyí, Cala d'Or, Porto Cristo..." />
+            </div>
+            <div class="form-group">
+              <label for="superficie">Ungefähre Wohnfläche (m²)</label>
+              <input type="text" id="superficie" name="superficie" placeholder="z. B. 150 m² oder 'noch unklar'" />
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Projektbeschreibung <span>*</span></label>
+              <textarea id="mensaje" name="mensaje" placeholder="Beschreiben Sie Ihr Vorhaben, Ihren ungefähren Zeitplan und weitere nützliche Details..." required></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="acepto" name="acepto" required />
+              <label for="acepto" style="font-weight: 400; font-size: 0.85rem; color: var(--color-gray-dark); text-transform: none; letter-spacing: 0; cursor: pointer;">
+                Ich bin einverstanden, dass Gerardo Construcciones mich im Zusammenhang mit dieser Anfrage kontaktiert. Ihre Daten werden nicht an Dritte weitergegeben.
+              </label>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--primary" style="width: 100%;">Anfrage absenden</button>
+            </div>
+            <div class="form-success" id="formSuccess">✓ &nbsp; Nachricht gesendet! Wir melden uns in Kürze.</div>
+          </form>
+        </div>
+
+        <div>
+          <span class="section-header__eyebrow">Direktkontakt</span>
+          <h2 style="margin-bottom: 8px;">Wir sprechen Deutsch</h2>
+          <div class="divider"></div>
+          <p style="color: var(--color-gray-dark); font-size: 0.92rem; margin-bottom: 36px; max-width: 44ch;">Rufen Sie uns an, schreiben Sie uns per WhatsApp oder besuchen Sie unser Büro in Felanitx. Die gesamte Projektkommunikation kann auf Deutsch geführt werden.</p>
+
+          <div class="contact-info">
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📞</div>
+              <div>
+                <div class="contact-info__label">Telefon / WhatsApp</div>
+                <div class="contact-info__value">+34 971 58 10 23<br />+34 609 58 01 45</div>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon">✉️</div>
+              <div>
+                <div class="contact-info__label">E-Mail</div>
+                <div class="contact-info__value">info@gerardoconstrucciones.es<br />angebote@gerardoconstrucciones.es</div>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon">📍</div>
+              <div>
+                <div class="contact-info__label">Büro</div>
+                <div class="contact-info__value">Carrer Major 12, 1. Etage<br />07200 Felanitx, Mallorca, Spanien</div>
+              </div>
+            </div>
+            <div class="contact-info__item">
+              <div class="contact-info__icon">🕐</div>
+              <div>
+                <div class="contact-info__label">Bürozeiten</div>
+                <div class="contact-info__value">Mo.–Fr.: 8:00–18:00 Uhr<br />Sa.: 9:00–13:00 Uhr (nach Vereinbarung)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map" style="margin-top: 32px;">
+            <span>Karte — Carrer Major 12, Felanitx, Mallorca</span>
+          </div>
+
+          <div style="margin-top: 24px; padding: 16px 20px; background: var(--color-cream); border: 1px solid var(--color-stone-light);">
+            <p style="font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-charcoal); margin-bottom: 4px;">Unser Versprechen</p>
+            <p style="font-size: 0.88rem; color: var(--color-gray-dark); max-width: 100%;">Wir antworten auf alle Anfragen innerhalb von <strong>24 Arbeitsstunden</strong>. Bei dringenden Anliegen rufen Sie uns bitte direkt an.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__eyebrow">FAQ</span>
+        <h2 class="section-header__title">Häufige Fragen</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="max-width: 720px;">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Ist das Angebot kostenlos?<span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><p>Ja, vollständig kostenlos und unverbindlich. Wir besichtigen die Immobilie und erstellen Ihnen innerhalb von 5 Arbeitstagen ein detailliertes, aufgeschlüsseltes Angebot. Wenn Sie sich nicht auf der Insel befinden, beginnen wir gerne mit einem Videogespräch, bevor wir einen Ortstermin vereinbaren.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Welche Gebiete auf Mallorca decken Sie ab?<span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><p>Wir sind im gesamten Südosten Mallorcas tätig: Felanitx, Santanyí, Cala d'Or, Porto Cristo, Manacor, Ses Salines, S'Horta, Portocolom, Cala Figuera und umliegende Ortschaften. Für Projekte in anderen Teilen der Insel nehmen Sie bitte Kontakt mit uns auf.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Können Sie das Projekt betreuen, wenn ich im Ausland wohne?<span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><p>Absolut — das ist eine unserer meistgefragten Leistungen. Wir übernehmen alle Genehmigungen, kommunizieren vollständig auf Deutsch, senden wöchentliche Fotoberichte und vertreten Sie beim lokalen Ajuntament. Viele unserer deutschen und österreichischen Kunden mussten für ihr Bauprojekt nie persönlich auf Mallorca anwesend sein.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Kümmern Sie sich um Baugenehmigungen und Lizenzen?<span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><p>Ja. Die Beantragung von Baugenehmigungen beim lokalen Ajuntament ist fester Bestandteil unserer Neubau- und Großsanierungsleistungen. Wir arbeiten mit Ihrem Architekten zusammen oder empfehlen bei Bedarf geeignete Fachleute.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">Bieten Sie eine Gewährleistung auf Ihre Arbeiten?<span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><p>Ja — alle Arbeiten sind schriftlich garantiert: 1 Jahr auf Oberflächen und 5 Jahre auf Tragwerksteile. Mängel nach der Übergabe werden innerhalb von 5 Arbeitstagen nach Meldung behoben.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-name">Gerardo Construcciones</div>
+          <span class="footer__logo-tag">Ihr Baupartner seit 1998</span>
+          <p class="footer__tagline">Familiengeführtes Bauunternehmen aus Felanitx — für Qualität, klare Kommunikation und Termintreue im Südosten Mallorcas.</p>
+        </div>
+        <div>
+          <div class="footer__heading">Navigation</div>
+          <ul class="footer__links">
+            <li><a href="index.html">Start</a></li>
+            <li><a href="about.html">Über uns</a></li>
+            <li><a href="services.html">Leistungen</a></li>
+            <li><a href="projects.html">Projekte</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Leistungen</div>
+          <ul class="footer__links">
+            <li><a href="services.html">Neubau</a></li>
+            <li><a href="services.html">Renovierung & Sanierung</a></li>
+            <li><a href="services.html">Finca-Restaurierung</a></li>
+            <li><a href="services.html">Pool & Außenanlagen</a></li>
+            <li><a href="services.html">Ausländische Eigentümer</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__heading">Kontakt</div>
+          <div class="footer__contact-item"><span>📍</span><span>Carrer Major 12, Felanitx, Mallorca</span></div>
+          <div class="footer__contact-item"><span>📞</span><span>+34 971 58 10 23</span></div>
+          <div class="footer__contact-item"><span>✉️</span><span>info@gerardoconstrucciones.es</span></div>
+          <div class="footer__contact-item"><span>🕐</span><span>Mo.–Fr., 8:00–18:00 Uhr</span></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Gerardo Construcciones. Alle Rechte vorbehalten.</span>
+        <span class="footer__badge">Demo-Prototyp — Illustrativer Inhalt</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('navDrawer');
+    menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.style.display = 'block';
+      const sb = form.querySelector('button[type="submit"]');
+      sb.textContent = 'Nachricht gesendet';
+      sb.style.background = 'var(--color-success)';
+      sb.style.borderColor = 'var(--color-success)';
+      sb.disabled = true;
+      success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+  </script>
+</body>
+</html>
