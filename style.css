@@ -329,7 +329,8 @@ p { max-width: 68ch; }
 /* ── Hero ─────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 88vh;
+  min-height: 92vh;
+  min-height: 92dvh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -402,41 +403,6 @@ p { max-width: 68ch; }
   flex-wrap: wrap;
 }
 
-/* ── Stats Bar ────────────────────────────────────────────── */
-.stats-bar {
-  background: var(--color-accent);
-  padding: 28px 0;
-}
-
-.stats-bar__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-
-.stats-bar__item {
-  text-align: center;
-  padding: 8px 16px;
-  border-right: 1px solid rgba(255,255,255,0.25);
-}
-
-.stats-bar__item:last-child { border-right: none; }
-
-.stats-bar__number {
-  font-family: var(--font-heading);
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-white);
-  line-height: 1;
-}
-
-.stats-bar__label {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.8);
-  margin-top: 4px;
-}
 
 /* ── Service Cards ────────────────────────────────────────── */
 .services-grid {
@@ -1366,13 +1332,6 @@ p { max-width: 68ch; }
   .nav__links { display: none; }
   .nav__hamburger { display: flex; }
 
-  .stats-bar__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .stats-bar__item:nth-child(2) { border-right: none; }
-  .stats-bar__item:nth-child(3) { border-right: 1px solid rgba(255,255,255,0.25); }
-
   .hero__title { max-width: 100%; }
 
   .service-detail__img { height: 260px; }
@@ -1426,9 +1385,8 @@ p { max-width: 68ch; }
 }
 
 @media (max-width: 480px) {
-  .hero { min-height: 75vh; }
+  .hero { min-height: 92vh; min-height: 92dvh; }
   .hero--short { min-height: 320px; }
-  .stats-bar__grid { grid-template-columns: repeat(2, 1fr); }
 
   .team-grid { grid-template-columns: repeat(2, 1fr); }
 
